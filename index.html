@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grade 1 - They Are Everywhere Evaluations</title>
+<style>
+:root{--lav:#EDE7F6;--purple:#6B4FBB;--dark:#49327f;--yellow:#FFD54F;--mint:#4CAF50;--orange:#FF9800;--ink:#342b49;--white:#fff;--line:#d9cdef}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden}
+body{font-family:"Trebuchet MS",Verdana,sans-serif;background:var(--lav);color:var(--ink)}
+button{font:inherit;cursor:pointer}
+.app{height:100dvh;width:100%;display:flex;flex-direction:column;padding:clamp(14px,2.2vh,25px) clamp(18px,3vw,54px);gap:clamp(10px,1.5vh,18px)}
+.topline{display:flex;align-items:center;justify-content:space-between;min-height:48px}
+.brand{font-size:clamp(17px,1.5vw,23px);font-weight:900;color:var(--purple);letter-spacing:.2px}
+.home-title{text-align:center;margin:auto 0 0}
+.eyebrow{font-size:clamp(15px,1.25vw,20px);font-weight:800;color:#8c79bd;letter-spacing:2px;text-transform:uppercase}
+h1{font-size:clamp(42px,5.2vw,76px);line-height:1.04;margin:10px 0;color:var(--purple);font-weight:900}
+.subtitle{font-size:clamp(19px,1.8vw,27px);font-weight:700;color:#66568b}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.3vw,34px);width:min(1120px,94vw);margin:clamp(18px,3vh,34px) auto auto}
+.home-card{position:relative;min-height:clamp(250px,37vh,360px);border:4px solid #d8cbed;border-radius:28px;background:#fff;box-shadow:0 8px 0 #d7cbea;padding:22px 18px 20px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;transition:transform .18s,border-color .18s;overflow:hidden;color:var(--dark)}
+.home-card:hover{transform:translateY(-7px) scale(1.025);border-color:var(--purple)}
+.card-art{height:clamp(112px,17vh,166px);display:grid;place-items:center;font-size:clamp(65px,7vw,100px);filter:drop-shadow(0 5px 0 #eee6fa)}
+.card-title{font-size:clamp(23px,2vw,31px);font-weight:900;text-align:center;line-height:1.12}
+.card-sub{font-size:clamp(15px,1.3vw,19px);font-weight:700;color:#8879a7;text-align:center}
+.done-ribbon{position:absolute;top:18px;right:-38px;transform:rotate(35deg);background:var(--mint);color:white;font-weight:900;letter-spacing:1px;padding:8px 42px;font-size:17px;box-shadow:0 3px 0 #318b43}
+.footer-note{text-align:center;font-size:clamp(14px,1.2vw,18px);font-weight:700;color:#8b7eaa;margin:12px 0 auto}
+.primary,.secondary,.home-btn,.speaker{border:0;border-radius:16px;font-weight:900;transition:transform .15s,filter .15s}
+.primary{background:var(--purple);color:#fff;padding:15px 28px;font-size:clamp(20px,1.8vw,28px);box-shadow:0 5px 0 #4c378b}
+.primary:hover,.secondary:hover,.home-btn:hover,.speaker:hover{transform:translateY(-2px);filter:brightness(1.04)}
+.home-btn{background:#fff;color:var(--purple);border:3px solid #d9cdef;padding:10px 18px;font-size:clamp(17px,1.4vw,22px)}
+.speaker{background:var(--yellow);color:#55421a;padding:10px 15px;font-size:clamp(22px,1.8vw,28px);min-width:56px}
+.progress{display:flex;gap:10px;align-items:center;justify-content:center;flex:1}
+.dot{width:clamp(13px,1.25vw,18px);height:clamp(13px,1.25vw,18px);border-radius:50%;background:#d3c6e9;border:2px solid #c5b5e0}
+.dot.current{background:var(--yellow);border-color:#e6b92e;transform:scale(1.22)}
+.dot.done{background:var(--mint);border-color:#3d9845}
+.question-wrap{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(12px,2vh,22px)}
+.question-card{width:min(1100px,94vw);min-height:clamp(120px,20vh,190px);background:#fff;border:4px solid #d9cdef;border-radius:26px;display:flex;align-items:center;justify-content:center;gap:clamp(18px,3vw,42px);padding:16px 28px;box-shadow:0 6px 0 #d9cdef}
+.question-art{font-size:clamp(55px,6vw,84px);min-width:100px;text-align:center}
+.question-text{font-size:clamp(28px,3.1vw,44px);font-weight:900;line-height:1.18;color:var(--dark);text-align:center}
+.answers{width:min(1120px,96vw);display:flex;justify-content:center;align-items:stretch;gap:clamp(12px,1.5vw,22px);flex-wrap:nowrap}
+.answer{flex:1;min-width:0;min-height:clamp(150px,24vh,220px);background:#fff;border:4px solid #d8cbed;border-radius:23px;padding:12px 8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;position:relative;transition:transform .16s,border-color .16s,box-shadow .16s}
+.answer:hover{transform:translateY(-5px) scale(1.025);border-color:var(--purple)}
+.answer .pic{font-size:clamp(52px,5.4vw,78px);line-height:1.1}
+.answer .label{font-size:clamp(19px,1.75vw,27px);font-weight:900;text-align:center;line-height:1.08}
+.answer.selected{border:7px solid var(--purple);box-shadow:0 0 0 4px #e5dcf5}
+.answer.selected:after{content:"✓";position:absolute;right:9px;top:5px;background:var(--purple);color:#fff;border-radius:50%;width:30px;height:30px;font-size:21px;display:grid;place-items:center}
+.answer.correct{border-color:var(--mint);background:#effaf0}
+.answer.wrong{animation:shake .28s;background:#fff7eb;border-color:var(--orange)}
+.answer.hint{box-shadow:0 0 0 6px #ffe28a,0 0 24px #f7c943;border-color:#e5b62c}
+.feedback{min-height:48px;display:flex;align-items:center;justify-content:center}
+.banner{border-radius:16px;padding:10px 25px;font-size:clamp(21px,1.9vw,29px);font-weight:900;box-shadow:0 4px 0 #ddd;animation:pop .2s ease-out}
+.banner.good{background:#d9f4dc;color:#267d35;border:2px solid var(--mint)}
+.banner.try{background:#fff0d9;color:#9b5b00;border:2px solid var(--orange)}
+.match-instruction{font-size:clamp(20px,1.8vw,27px);font-weight:900;color:var(--dark);display:flex;align-items:center;gap:12px;background:#fff;padding:9px 22px;border-radius:16px;border:2px solid #ded3ef}
+.match-board{width:min(1100px,95vw);display:grid;grid-template-columns:1fr 100px 1fr;gap:clamp(10px,1.3vw,20px);align-items:stretch;min-height:0;flex:1;max-height:53vh}
+.match-column{display:grid;grid-template-rows:repeat(3,1fr);gap:10px;min-height:0}
+.match-heading{text-align:center;font-size:clamp(17px,1.5vw,22px);font-weight:900;color:#7966a6;margin-bottom:4px}
+.match-item{border:4px solid #d8cbed;background:#fff;border-radius:20px;display:flex;align-items:center;justify-content:center;gap:14px;padding:8px;min-height:0;transition:.16s;position:relative}
+.match-item .pic{font-size:clamp(38px,4.2vw,62px)}
+.match-item .label{font-size:clamp(18px,1.7vw,25px);font-weight:900;text-align:center}
+.match-item.active{border:6px solid var(--purple);background:#f4efff;transform:scale(1.025)}
+.match-item.matched{opacity:.66;border-color:var(--match-color,var(--mint));background:#f3fbf3}
+.match-item.matched:after{content:"✓";position:absolute;right:8px;top:5px;background:var(--match-color,var(--mint));color:#fff;border-radius:50%;width:27px;height:27px;display:grid;place-items:center;font-weight:900}
+.match-arrows{display:grid;grid-template-rows:repeat(3,1fr);align-items:center;justify-items:center}
+.arrow{font-size:clamp(40px,4.2vw,62px);font-weight:900;color:var(--purple);text-shadow:2px 2px 0 #fff}
+.match-tip{text-align:center;color:#7a6a9d;font-size:clamp(15px,1.3vw,19px);font-weight:800}
+.done-screen{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:16px}
+.celebrate{font-size:clamp(75px,10vw,145px);line-height:1}
+.done-screen h2{font-size:clamp(40px,5vw,70px);color:var(--purple);margin:0}
+.done-screen p{font-size:clamp(22px,2vw,30px);font-weight:800;color:#76669a;margin:0 0 12px}
+.hidden{display:none!important}
+.confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:20}
+.confetti i{position:absolute;top:-20px;width:10px;height:16px;border-radius:3px;animation:fall 1.25s ease-in forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(650deg);opacity:.1}}
+@keyframes shake{25%{transform:translateX(-5px)}50%{transform:translateX(5px)}75%{transform:translateX(-3px)}}
+@keyframes pop{from{transform:scale(.92);opacity:.4}to{transform:scale(1);opacity:1}}
+@media(max-width:850px){.app{padding:10px;gap:8px}.cards{gap:8px}.home-card{padding:10px;min-height:230px}.match-board{grid-template-columns:1fr 42px 1fr}.match-item{flex-direction:column;gap:2px}.match-item .pic{font-size:38px}.match-item .label{font-size:16px}.question-card{padding:10px}.question-text{font-size:25px}.answers{gap:7px}.answer{padding:6px;min-height:140px}.answer .label{font-size:17px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+  <div class="topline"><div class="brand">✦ COMPUTER STARS • GRADE 1</div></div>
+  <section id="home" class="home-title">
+    <div class="eyebrow">Grade 1 Evaluations</div>
+    <h1>They Are Everywhere</h1>
+    <div class="subtitle">Explore, think, and shine!</div>
+    <div class="cards" id="cards"></div>
+    <div class="footer-note">Choose an evaluation to begin.</div>
+  </section>
+  <section id="quiz" class="hidden" style="flex:1;min-height:0;display:flex;flex-direction:column">
+    <div class="topline">
+      <button class="home-btn" id="homeBtn">⌂ Home</button>
+      <div class="progress" id="progress"></div>
+      <button class="speaker" id="speaker" aria-label="Read question aloud">🔊</button>
+    </div>
+    <div class="question-wrap" id="questionArea"></div>
+  </section>
+  <section id="finished" class="done-screen hidden">
+    <div class="celebrate">🌟🎉🏆🎉🌟</div>
+    <h2>ALL DONE!</h2>
+    <p>You are a Computer Star!</p>
+    <button class="primary" id="finishHome">⌂ Home</button>
+  </section>
+</div>
+<div class="confetti" id="confetti"></div>
+<script>
+// EDIT QUESTIONS HERE. Keep each activity's questions in this array.
+const ACTIVITIES = [
+ {title:"Class Evaluation 1",sub:"Places where computers help",art:"🏥 🏪",questions:[
+  {type:"match",q:"Match each computer picture to the place where it is used.",left:[["🩻","Doctor's scan"],["🛒","Shop scanner"],["🛫","Flight board"]],right:[["🏥","Hospital"],["🏬","Shop"],["✈️","Airport"]],pairs:[0,1,2]},
+  {type:"odd",q:"Which one does NOT use a computer?",options:[["🏧","Cash machine",false],["🛒","Shop scanner",false],["🩻","Hospital scan",false],["🗺️","Paper map",true]]},
+  {type:"pick",q:"How does a computer help at a bank?",art:"🏦",options:[["💰","It keeps track of money",true],["🛫","It shows flight times",false],["🩻","It shows inside the body",false],["🧑‍✈️","It helps pilots fly",false]]},
+  {type:"pick",q:"Why does the shop use a scanner?",art:"🛒",options:[["🏷️","To show the price quickly",true],["🌦️","To tell people the weather",false],["📹","To make a video call",false]]}
+ ]},
+ {title:"Class Evaluation 2",sub:"Healthy and kind computer habits",art:"👧🏻 💻",questions:[
+  {type:"pick",q:"What should you do when your friend is using the computer?",options:[["🙋","Wait until your friend finishes",true],["🖱️","Pull the mouse away",false],["⏻","Turn off the computer",false],["⌨️","Press your friend's keys",false]]},
+  {type:"pick",q:"What is a good way to rest your eyes?",options:[["🪟","Look out of the window",true],["👀","Move closer to the screen",false],["🎮","Open another game",false],["💻","Keep looking at the screen",false]]},
+  {type:"pick",q:"What is the BEST thing to do when you see a message you do not understand?",options:[["🧑‍🏫","Ask a grown-up",true],["🧒","Ask a friend who also does not know",false],["🆗","Click OK quickly",false]]},
+  {type:"odd",q:"Which is NOT a kind computer habit?",options:[["💬","Saying please",false],["⏳","Waiting for a turn",false],["🤝","Helping a friend",false],["🖱️","Grabbing the mouse",true]]}
+ ]},
+ {title:"Final Evaluation",sub:"Everything together",art:"🔎 🌍",questions:[
+  {type:"match",q:"Match each computer picture to the place or service.",left:[["📚","School lesson"],["🏧","Cash machine"],["🌤️","Weather forecast"]],right:[["🏫","School"],["🏦","Bank"],["🌦️","Weather station"]],pairs:[0,1,2]},
+  {type:"pick",q:"Sara's eyes feel tired after using the computer. What should she do?",options:[["🌳","Take a screen break",true],["👀","Look closer at the screen",false],["🎮","Continue playing",false],["☀️","Make the screen brighter",false]]},
+  {type:"pick",q:"What should you do if you do not know how to use something on the computer?",options:[["🧑‍🏫","Ask your teacher for help",true],["🎲","Press random buttons",false],["⏻","Turn off the computer",false]]},
+  {type:"pick",q:"A grandfather far away wants to see his grandson. Which computer activity helps?",options:[["📹","A video call",true],["🛒","A shop scanner",false],["🛫","A flight board",false]]},
+  {type:"pick",q:"Which computer helps people find information about places and the world?",options:[["🌐","A computer connected to the internet",true],["🏧","A cash machine",false],["🛒","A shop scanner",false]]}
+ ]}
+];
+const $=id=>document.getElementById(id);
+let activityIndex=0,questionIndex=0,wrongTries=0,completed=new Set(),locked=false,selectedLeft=null,matched=new Set(),matchColors=["#4CAF50","#6B4FBB","#FFB52E"];
+function shuffle(a){let b=[...a];for(let i=b.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b}
+function renderCards(){
+ $('cards').innerHTML=ACTIVITIES.map((a,i)=>`<button class="home-card" data-index="${i}">${completed.has(i)?'<span class="done-ribbon">DONE</span>':''}<div class="card-art">${a.art}</div><div class="card-title">${a.title}</div><div class="card-sub">${a.sub}</div></button>`).join('');
+ document.querySelectorAll('.home-card').forEach(b=>b.onclick=()=>startActivity(+b.dataset.index));
+}
+function showHome(){speechSynthesis?.cancel();$('home').classList.remove('hidden');$('quiz').classList.add('hidden');$('finished').classList.add('hidden');renderCards()}
+function startActivity(i){activityIndex=i;questionIndex=0;completed.delete(i);$('home').classList.add('hidden');$('finished').classList.add('hidden');$('quiz').classList.remove('hidden');renderQuestion()}
+function renderProgress(){let total=ACTIVITIES[activityIndex].questions.length;$('progress').innerHTML=Array.from({length:total},(_,i)=>`<span class="dot ${i<questionIndex?'done':i===questionIndex?'current':''}"></span>`).join('')}
+function speak(){if(!('speechSynthesis'in window))return; speechSynthesis.cancel();let q=ACTIVITIES[activityIndex].questions[questionIndex];let u=new SpeechSynthesisUtterance(q.q);u.lang='en-US';u.rate=.85;speechSynthesis.speak(u)}
+function renderQuestion(){
+ locked=false;wrongTries=0;selectedLeft=null;matched=new Set();renderProgress();
+ let q=ACTIVITIES[activityIndex].questions[questionIndex];
+ $('speaker').style.visibility=('speechSynthesis'in window)?'visible':'hidden';
+ let area=$('questionArea');
+ if(q.type==='match'){renderMatch(q);return}
+ let opts=shuffle(q.options);
+ area.innerHTML=`<div class="question-card">${q.art?`<div class="question-art">${q.art}</div>`:''}<div class="question-text">${q.q}</div></div><div class="answers">${opts.map((o,i)=>`<button class="answer" data-i="${i}" data-correct="${o[2]}"><span class="pic">${o[0]}</span><span class="label">${o[1]}</span></button>`).join('')}</div><div class="feedback" id="feedback"></div>`;
+ document.querySelectorAll('.answer').forEach(b=>b.onclick=()=>answer(b));
+}
+function renderMatch(q){
+ $('questionArea').innerHTML=`<div class="question-card"><div class="question-text">${q.q}</div></div><div class="match-instruction">✋ Drag a picture to its matching partner. <span>or click both pictures!</span></div><div class="match-board"><div><div class="match-heading">PICTURES TO START WITH</div><div class="match-column" id="leftCol"></div></div><div class="match-arrows"><div class="arrow">→</div><div class="arrow">→</div><div class="arrow">→</div></div><div><div class="match-heading">PICTURES TO FIND</div><div class="match-column" id="rightCol"></div></div></div><div class="match-tip">Choose a picture on the left, then its partner on the right.</div><div class="feedback" id="feedback"></div>`;
+ let left=shuffle(q.left.map((v,i)=>({v,i}))),right=shuffle(q.right.map((v,i)=>({v,i})));
+ $('leftCol').innerHTML=left.map(x=>matchCard(x.v,x.i,'left')).join('');
+ $('rightCol').innerHTML=right.map(x=>matchCard(x.v,x.i,'right')).join('');
+ document.querySelectorAll('.match-item').forEach(el=>{
+  el.addEventListener('click',()=>matchClick(el));
+  if(el.dataset.side==='left'){
+   el.draggable=true;el.addEventListener('dragstart',e=>{selectedLeft=+el.dataset.index;e.dataTransfer.setData('text/plain',String(selectedLeft))});
+  }else{
+   el.addEventListener('dragover',e=>e.preventDefault());
+   el.addEventListener('drop',e=>{e.preventDefault();let n=+(e.dataTransfer.getData('text/plain')||selectedLeft);if(Number.isInteger(n))tryMatch(n,+el.dataset.index)});
+  }
+ });
+}
+function matchCard(v,i,side){return `<button class="match-item" draggable="${side==='left'}" data-side="${side}" data-index="${i}"><span class="pic">${v[0]}</span><span class="label">${v[1]}</span></button>`}
+function matchClick(el){
+ if(locked||el.classList.contains('matched'))return;
+ if(el.dataset.side==='left'){
+  document.querySelectorAll('[data-side="left"]').forEach(x=>x.classList.remove('active'));
+  el.classList.add('active');selectedLeft=+el.dataset.index;
+ }else if(selectedLeft!==null){tryMatch(selectedLeft,+el.dataset.index)}
+}
+function tryMatch(left,right){
+ if(locked||matched.has(left)||matched.has('r'+right))return;
+ let q=ACTIVITIES[activityIndex].questions[questionIndex];
+ if(q.pairs[left]===right){
+  matched.add(left);matched.add('r'+right);
+  let l=document.querySelector(`.match-item[data-side="left"][data-index="${left}"]`);
+  let r=document.querySelector(`.match-item[data-side="right"][data-index="${right}"]`);
+  [l,r].forEach(x=>{x.classList.remove('active');x.classList.add('matched');x.style.setProperty('--match-color',matchColors[left])});
+  l.style.borderColor=matchColors[left];r.style.borderColor=matchColors[left];
+  selectedLeft=null;
+  if(matched.size===6)correct();
+ }else{
+  let r=document.querySelector(`.match-item[data-side="right"][data-index="${right}"]`);r.classList.add('wrong');setTimeout(()=>r.classList.remove('wrong'),350);wrongTries++;
+  $('feedback').innerHTML='<div class="banner try">Try Again!</div>';
+  if(wrongTries>=2){let target=q.pairs[selectedLeft];let hint=document.querySelector(`.match-item[data-side="right"][data-index="${target}"]`);hint.classList.add('hint');setTimeout(()=>hint?.classList.remove('hint'),1500)}
+  selectedLeft=null;document.querySelectorAll('[data-side="left"]').forEach(x=>x.classList.remove('active'));
+ }
+}
+function answer(b){
+ if(locked)return;
+ if(b.dataset.correct==='true'){b.classList.add('correct');b.innerHTML+= '<span style="font-size:28px;color:#27853a;font-weight:900">✓</span>';correct()}
+ else{b.classList.add('wrong');wrongTries++;$('feedback').innerHTML='<div class="banner try">Try Again!</div>';setTimeout(()=>b.classList.remove('wrong'),350);if(wrongTries>=2){let target=[...document.querySelectorAll('.answer')].find(x=>x.dataset.correct==='true');target?.classList.add('hint')}}
+}
+function correct(){
+ if(locked)return;locked=true;$('feedback').innerHTML='<div class="banner good">Correct! Well Done!</div>';confetti();
+ setTimeout(()=>{questionIndex++;if(questionIndex>=ACTIVITIES[activityIndex].questions.length){completed.add(activityIndex);$('quiz').classList.add('hidden');$('finished').classList.remove('hidden')}else renderQuestion()},1900);
+}
+function confetti(){
+ let root=$('confetti');root.innerHTML='';let colors=['#6B4FBB','#FFD54F','#4CAF50','#FF9800','#8BC9E8'];
+ for(let i=0;i<48;i++){let el=document.createElement('i');el.style.left=Math.random()*100+'%';el.style.background=colors[i%colors.length];el.style.animationDelay=Math.random()*.25+'s';el.style.transform=`rotate(${Math.random()*180}deg)`;root.appendChild(el)}
+ setTimeout(()=>root.innerHTML='',1600);
+}
+$('homeBtn').onclick=showHome;$('finishHome').onclick=showHome;$('speaker').onclick=speak;renderCards();
+</script>
+</body>
+</html>
